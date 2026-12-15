@@ -32,7 +32,13 @@
     { "@type": "WebSite", "@id": "https://edencoffee.in/#website", "url": "https://edencoffee.in/", "name": "EDEN Coffee", "publisher": { "@id": "https://edencoffee.in/#organization" } },
     { "@type": "Store", "@id": "https://edencoffee.in/#store", "name": "EDEN Coffee", "url": "https://edencoffee.in/", "description": "A coffee shop in Nellore for roasted coffee beans in Nellore and coffee powder in Nellore — South Indian filter coffee in Nellore, Arabica and Robusta beans and ground coffee, sold online and at the EDEN Coffee walk-in store in Nellore. Beans and coffee powder only; no brewing or serving.", "email": "hello@edencoffee.in", "telephone": "+91-9441444715", "address": { "@type": "PostalAddress", "streetAddress": "DNSSS Shopping Complex, Sneha Nilayam, Netaji Nagar, Podalakur Road, AK Nagar Post", "addressLocality": "Nellore", "addressRegion": "Andhra Pradesh", "postalCode": "524004", "addressCountry": "IN" }, "geo": { "@type": "GeoCoordinates", "latitude": 14.4179985, "longitude": 79.9546840 }, "hasMap": "https://maps.app.goo.gl/LcVhgjjwDbVJbSxn8", "areaServed": "Nellore, Andhra Pradesh, India" },
     { "@type": "Product", "@id": "https://edencoffee.in/#daily-filter-coffee-powder", "name": "EDEN Daily — South Indian Filter Coffee Powder", "description": "Filter coffee powder in Nellore from the EDEN Daily range — South Indian filter coffee in Nellore in Classic, Strong and Pure blends, as fresh coffee powder in Nellore at the Nellore outlet and online at edencoffee.in.", "brand": { "@id": "https://edencoffee.in/#organization" }, "category": "Coffee Powder", "url": "https://edencoffee.in/#shop" },
-    { "@type": "Product", "@id": "https://edencoffee.in/#reserve-coffee-beans", "name": "EDEN Reserve — Arabica & Robusta Coffee Beans", "description": "Arabica coffee beans in Nellore and Robusta coffee beans in Nellore from the EDEN Reserve range, plus a premium Arabica–Robusta blend — whole beans or ground coffee in Nellore, including espresso coffee beans in Nellore, at the Nellore outlet and online at edencoffee.in.", "brand": { "@id": "https://edencoffee.in/#organization" }, "category": "Coffee Beans", "url": "https://edencoffee.in/#shop" }
+    { "@type": "Product", "@id": "https://edencoffee.in/#reserve-coffee-beans", "name": "EDEN Reserve — Arabica & Robusta Coffee Beans", "description": "Arabica coffee beans in Nellore and Robusta coffee beans in Nellore from the EDEN Reserve range, plus a premium Arabica–Robusta blend — whole beans or ground coffee in Nellore, including espresso coffee beans in Nellore, at the Nellore outlet and online at edencoffee.in.", "brand": { "@id": "https://edencoffee.in/#organization" }, "category": "Coffee Beans", "url": "https://edencoffee.in/#shop" },
+    { "@type": "BreadcrumbList", "@id": "https://edencoffee.in/#breadcrumb", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://edencoffee.in/" },
+      { "@type": "ListItem", "position": 2, "name": "Shop", "item": "https://edencoffee.in/#shop" },
+      { "@type": "ListItem", "position": 3, "name": "EDEN Daily", "item": "https://edencoffee.in/#shop" },
+      { "@type": "ListItem", "position": 4, "name": "EDEN Reserve", "item": "https://edencoffee.in/#shop" }
+    ] }
   ]
 }
 </script>
@@ -777,6 +783,17 @@ footer p{color:rgba(246,240,229,.7);font-size:14.5px}
   <!-- ================= SHOP (preview — orders open at launch) ================= -->
   <section class="shopsec" id="shop">
     <div class="wrap">
+      <nav aria-label="Breadcrumb" style="font-size:13px;letter-spacing:.08em;margin-bottom:18px;color:var(--roast)">
+        <ol style="list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:0">
+          <li><a href="https://edencoffee.in/" style="text-decoration:none">Home</a></li>
+          <li aria-hidden="true">›</li>
+          <li aria-current="page">Shop</li>
+          <li aria-hidden="true">›</li>
+          <li>EDEN Daily</li>
+          <li aria-hidden="true">›</li>
+          <li>EDEN Reserve</li>
+        </ol>
+      </nav>
       <div class="shopsec-head reveal">
         <span class="kicker">The Shop · Arriving at Launch</span>
         <h2>The range, ready for launch.</h2>
