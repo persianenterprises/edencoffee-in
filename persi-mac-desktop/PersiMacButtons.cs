@@ -75,7 +75,7 @@ namespace PersiMacButtons
         public const int WS_CAPTION = 0x00C00000, WS_SYSMENU = 0x00080000,
                          WS_MINIMIZEBOX = 0x00020000, WS_MAXIMIZEBOX = 0x00010000;
         const uint WM_CLOSE = 0x0010, WM_NCLBUTTONDOWN = 0x00A1;
-        const int SW_MINIMIZE = 6, SW_MAXIMIZE = 3, SW_RESTORE = 9, HTCAPTION = 2;
+        public const int SW_MINIMIZE = 6, SW_MAXIMIZE = 3, SW_RESTORE = 9, HTCAPTION = 2;
         public const int SW_HIDE = 0, SW_SHOW = 5, SW_SHOWNA = 8;
 
         public static bool TryGetFrameRect(IntPtr h, out RECT r)
@@ -117,7 +117,7 @@ namespace PersiMacButtons
         private NotifyIcon tray;
         private OverlayForm overlay;
         private CoverForm cover;
-        private Timer timer;
+        private System.Windows.Forms.Timer timer;
         private bool paused = false;
         private bool strongHide = false;
         private IntPtr target = IntPtr.Zero;
@@ -125,7 +125,7 @@ namespace PersiMacButtons
         private readonly Dictionary<IntPtr, int> originalStyles = new Dictionary<IntPtr, int>();
         private ToolStripMenuItem strongItem;
         private AnimationForm anim;
-        private Timer scanTimer;
+        private System.Windows.Forms.Timer scanTimer;
         private bool animationsOn = true;
         private bool animating = false;
         private bool seeding = true;
@@ -192,11 +192,11 @@ namespace PersiMacButtons
             ScanWindows(); // seed: windows already open get no opening animation
             seeding = false;
 
-            timer = new Timer();
+            timer = new System.Windows.Forms.Timer();
             timer.Interval = 30;
             timer.Tick += delegate { Follow(); };
             timer.Start();
-            scanTimer = new Timer();
+            scanTimer = new System.Windows.Forms.Timer();
             scanTimer.Interval = 400;
             scanTimer.Tick += delegate { ScanWindows(); CheckPendingClose(); };
             scanTimer.Start();
@@ -706,7 +706,7 @@ namespace PersiMacButtons
         [StructLayout(LayoutKind.Sequential, Pack = 1)]
         struct BLENDFUNCTION { public byte Op, Flags, Alpha, Format; }
 
-        private Timer timer;
+        private System.Windows.Forms.Timer timer;
         private AnimKind kind;
         private Bitmap before, after;
         private Rectangle from, to, bounds;
@@ -737,7 +737,7 @@ namespace PersiMacButtons
             StartPosition = FormStartPosition.Manual;
             Location = new Point(-5000, -5000);
             Size = new Size(10, 10);
-            timer = new Timer();
+            timer = new System.Windows.Forms.Timer();
             timer.Interval = 15;
             timer.Tick += delegate { Frame(); };
         }
@@ -964,7 +964,7 @@ namespace PersiMacButtons
         private int hover = -1;
         private int pressed = -1;
         private float glyphAlpha = 0f;
-        private Timer fadeTimer;
+        private System.Windows.Forms.Timer fadeTimer;
         private float scale = 1f;
         private static readonly Color Key = Color.FromArgb(255, 0, 255);
         private static readonly Color[] Fills =
@@ -1010,7 +1010,7 @@ namespace PersiMacButtons
             DoubleBuffered = true;
             Cursor = Cursors.Default; // macOS keeps the normal arrow
             SetScale(1f);
-            fadeTimer = new Timer();
+            fadeTimer = new System.Windows.Forms.Timer();
             fadeTimer.Interval = 15;
             fadeTimer.Tick += delegate
             {
