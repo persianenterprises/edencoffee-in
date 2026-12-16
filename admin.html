@@ -2066,10 +2066,10 @@
         setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
       }
       var DOC_CSS = [
-        "body{font-family:Georgia,'Times New Roman',serif;color:#291A14;margin:0;padding:24px;background:#fff;}",
+        "body{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:#291A14;margin:0;padding:24px;background:#fff;}",
         ".sheet{max-width:760px;margin:0 auto;}",
         ".lh-head{text-align:center;border-bottom:2px solid #173D2B;padding-bottom:14px;}",
-        ".lh-word{font-size:30px;letter-spacing:.32em;text-transform:uppercase;color:#173D2B;font-weight:600;}",
+        ".lh-word{font-size:28px;letter-spacing:.32em;text-transform:uppercase;color:#173D2B;font-weight:400;}",
         ".lh-word small{display:block;font-size:12px;letter-spacing:.55em;color:#68412C;margin-top:4px;}",
         ".lh-tag{font-style:italic;color:#68412C;margin-top:6px;}",
         ".lh-contact{font-family:Arial,sans-serif;font-size:11.5px;color:rgba(41,26,20,.66);margin-top:6px;}",
@@ -2078,13 +2078,13 @@
         "h4{font-size:20px;color:#173D2B;margin:20px 0 5px;}",
         ".meta{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:16px;font-family:Arial,sans-serif;font-size:13.5px;}",
         ".k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(41,26,20,.55);}",
-        "table{width:100%;border-collapse:collapse;margin-top:16px;font-family:Arial,sans-serif;font-size:13.5px;}",
+        "table{width:100%;border-collapse:collapse;margin-top:16px;font-family:Arial,sans-serif;font-size:12.5px;font-weight:400;}",
         "th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#68412C;border-bottom:1.5px solid #173D2B;padding:6px 8px 6px 0;}",
         "td{padding:7px 8px 7px 0;border-bottom:1px solid rgba(41,26,20,.14);vertical-align:top;}",
         ".num{text-align:right;}",
-        ".totals{margin-left:auto;width:270px;margin-top:14px;font-family:Arial,sans-serif;font-size:13.5px;}",
+        ".totals{margin-left:auto;width:270px;margin-top:14px;font-family:Arial,sans-serif;font-size:12.5px;font-weight:400;}",
         ".trow{display:flex;justify-content:space-between;padding:3px 0;}",
-        ".grand{border-top:1.5px solid #173D2B;margin-top:5px;padding-top:8px;font-weight:bold;font-size:15.5px;color:#173D2B;}",
+        ".grand{border-top:1.5px solid #173D2B;margin-top:5px;padding-top:8px;font-weight:600;font-size:14.5px;color:#173D2B;}",
         ".words{margin-top:14px;font-style:italic;color:rgba(41,26,20,.75);font-size:13.5px;}",
         ".sign{margin-top:44px;text-align:right;font-family:Arial,sans-serif;font-size:13.5px;}",
         ".sign .sig-space{height:42px;}",
@@ -2094,7 +2094,7 @@
       ].join("\n");
       function letterheadTop(){
         return '<div class="lh-head"><div class="lh-word">Eden<small>Coffee</small></div>' +
-          '<div class="lh-tag">Where conversations brew</div>' +
+          '<div class="lh-tag">Where Conversations Begin</div>' +
           '<div class="lh-contact">' + esc(biz.addr) + ' &nbsp;·&nbsp; ' + esc(biz.email) + ' &nbsp;·&nbsp; edencoffee.in &nbsp;·&nbsp; ' + esc(biz.phone) + '</div></div>';
       }
       function letterheadFoot(){
