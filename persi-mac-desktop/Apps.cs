@@ -853,11 +853,11 @@ using System.IO; using System.Windows.Forms; using Microsoft.Win32; namespace Pe
                 rect.Width / 2, rect.Height * 3 / 5);
             // A lighter sweeping band across the lower half.
             using (GraphicsPath wave = new GraphicsPath()) {
-                wave.AddBezier(-40, rect.Height * 72 / 100,
-                    rect.Width / 3, rect.Height * 52 / 100,
-                    rect.Width * 2 / 3, rect.Height * 92 / 100,
-                    rect.Width + 40, rect.Height * 66 / 100); wave.AddLine(rect.Width + 40, rect.Height + 40);
-                wave.AddLine(-40, rect.Height + 40); wave.CloseFigure();
+                wave.AddBezier(new Point(-40, rect.Height * 72 / 100),
+                    new Point(rect.Width / 3, rect.Height * 52 / 100),
+                    new Point(rect.Width * 2 / 3, rect.Height * 92 / 100),
+                    new Point(rect.Width + 40, rect.Height * 66 / 100)); wave.AddLine(new Point(rect.Width + 40, rect.Height + 40), new Point(-40, rect.Height + 40));
+                wave.CloseFigure();
                 using (SolidBrush brush = new SolidBrush(Color.FromArgb(42, 255, 255, 255)))
                     g.FillPath(brush, wave);
             }
