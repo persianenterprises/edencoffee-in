@@ -180,7 +180,7 @@ section[id],#letter{scroll-margin-top:calc(var(--hdr) + 14px)}
 .ph-wide{aspect-ratio:16/10.5}.ph-tall{aspect-ratio:4/4.4}
 .bean-disc{width:min(430px,86%);aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden;border:10px solid var(--soft);box-shadow:0 34px 60px -22px rgba(41,26,20,.45),inset 0 0 60px rgba(41,26,20,.25)}
 .bean-disc img{width:100%;height:100%;object-fit:cover;will-change:transform}
-.scene-tag{position:absolute;left:18px;bottom:18px;background:rgba(23,61,43,.92);color:var(--cream);border-radius:999px;padding:8px 18px;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+.scene-tag{position:absolute;left:18px;bottom:18px;background:rgba(28,19,14,.94);color:var(--cream);border-radius:999px;padding:8px 18px;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
 .preview-tag{position:absolute;left:14px;bottom:14px;background:rgba(41,26,20,.88);color:var(--cream);border:1px solid rgba(197,164,109,.55);border-radius:999px;padding:6px 13px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;z-index:2;pointer-events:none}
 .grind-toggle{display:inline-flex;background:var(--sand);border-radius:999px;padding:5px;margin:22px 0 6px}
 .grind-toggle button{border:none;background:transparent;padding:10px 22px;border-radius:999px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--roast)}
@@ -355,7 +355,7 @@ section[id],#letter{scroll-margin-top:calc(var(--hdr) + 14px)}
 .pack-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,253,248,.92);color:var(--espresso);font-size:23px;line-height:1;display:grid;place-items:center;z-index:3}
 .pack-arrow:hover{background:var(--forest);color:var(--cream);border-color:var(--forest)}
 .pack-arrow.prev{left:14px}.pack-arrow.next{right:14px}
-.pack-viewname{position:absolute;left:16px;top:14px;background:rgba(23,61,43,.92);color:var(--cream);border-radius:999px;padding:8px 18px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;z-index:3}
+.pack-viewname{position:absolute;left:16px;top:14px;background:rgba(28,19,14,.94);color:var(--cream);border-radius:999px;padding:8px 18px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;z-index:3}
 .pack-preview-tag{position:absolute;right:16px;top:14px;background:rgba(41,26,20,.88);color:var(--cream);border:1px solid rgba(197,164,109,.55);border-radius:999px;padding:8px 16px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;z-index:3;pointer-events:none}
 .studio-hint{position:absolute;left:16px;bottom:14px;background:rgba(255,253,248,.9);border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--roast);z-index:3}
 .pack-dots{position:absolute;right:16px;bottom:16px;display:flex;gap:7px;z-index:3}
@@ -3344,43 +3344,6 @@ function edenEmailLayout(c) {
     + "</td></tr>"
     + '<tr><td style="padding:18px 36px;border-top:1px solid #E9DECC;font-family:Arial,sans-serif;font-size:12.5px;color:#68412C;text-align:center">EDEN Coffee · ' + BRAND.tagline + '<br/>This is an automated email from EDEN Coffee — please do not reply to this address. For help, write to hello@edencoffee.in.</td></tr>'
     + "</table></td></tr></table>
-<style id="eden-mobile-app-ui">
-@media(max-width:820px){
-  :root{--hdr:60px}
-  body{font-size:16px;padding-bottom:calc(72px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
-  header{height:60px;background:rgba(23,61,43,.92);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(246,240,229,.16)}
-  .hdr-in{padding:0 16px;gap:12px}
-  .wordmark .wm-name{font-size:21px;color:#F6F0E5}
-  .wordmark .wm-sub{color:#C5A46D}
-  .icon-btn{width:40px;height:40px;background:rgba(246,240,229,.10);border-radius:14px}
-  .icon-btn svg{stroke:#F6F0E5}
-  .hero{padding:calc(60px + 34px) 0 54px;border-radius:0 0 28px 28px}
-  .hero h1{font-size:clamp(36px,11vw,48px);line-height:1.04}
-  .wrap{padding:0 16px}
-  section{scroll-margin-top:76px}
-  .btn{min-height:52px;border-radius:16px;justify-content:center;font-size:13px}
-  .grid,.pgrid,.col-grid{gap:14px}
-  .card,.pcard,.col-card{border-radius:22px!important;overflow:hidden;box-shadow:0 14px 34px rgba(41,26,20,.10)}
-  img{border-radius:18px}
-  input,textarea,select{font-size:16px!important;border-radius:14px!important;min-height:50px}
-  #coffee-finder,#partners{padding:44px 0!important}
-  #quizBox{border-radius:24px!important;padding:20px!important}
-  footer{padding-bottom:28px}
-  a[aria-label="Chat with EDEN Coffee on WhatsApp"]{bottom:calc(86px + env(safe-area-inset-bottom))!important;right:14px!important;width:52px!important;height:52px!important}
-  .eden-bottom-nav{display:grid!important}
-}
-.eden-bottom-nav{display:none;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:90;grid-template-columns:repeat(5,1fr);background:rgba(23,61,43,.94);backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(246,240,229,.18);border-radius:24px;padding:8px 6px;box-shadow:0 18px 44px rgba(20,12,8,.34)}
-.eden-bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:rgba(246,240,229,.78);text-decoration:none;font-size:10.5px;letter-spacing:.04em;padding:6px 2px;border-radius:16px;font-family:var(--sans)}
-.eden-bottom-nav a:active,.eden-bottom-nav a:focus-visible{background:rgba(246,240,229,.14);color:#fff}
-.eden-bottom-nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-</style>
-<nav class="eden-bottom-nav" aria-label="EDEN Coffee">
-  <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
-  <a href="#shop"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.5 12h-11z"/><path d="M8.5 8a3.5 3.5 0 0 1 7 0"/></svg>Shop</a>
-  <a href="#coffee-finder"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>Finder</a>
-  <a href="#partners"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg>Partners</a>
-  <a href="https://wa.me/919059907128?text=Hello%20EDEN%20Coffee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5L21 3l-1.2 4A8.96 8.96 0 0 1 21 12z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 3 1v2c-5.5.5-11-5-10.5-10.5h2l1 3z"/></svg>WhatsApp</a>
-</nav>
 </body></html>";
   const lines = ["EDEN COFFEE — " + BRAND.tagline, "", c.heading, ""];
   c.paragraphs.forEach(p => { lines.push(p, ""); });
@@ -3478,5 +3441,43 @@ async function sendEdenEmail(transporter, to, tpl) {
   return info.messageId;
 }
 </script>
+
+<style id="eden-mobile-app-ui">
+@media(max-width:820px){
+  :root{--hdr:60px}
+  body{font-size:16px;padding-bottom:calc(72px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+  header{height:60px;background:rgba(28,19,14,.94);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(246,240,229,.16)}
+  .hdr-in{padding:0 16px;gap:12px}
+  .wordmark .wm-name{font-size:21px;color:#F6F0E5}
+  .wordmark .wm-sub{color:#C5A46D}
+  .icon-btn{width:40px;height:40px;background:rgba(246,240,229,.10);border-radius:14px}
+  .icon-btn svg{stroke:#F6F0E5}
+  .hero{padding:calc(60px + 34px) 0 54px;border-radius:0 0 28px 28px}
+  .hero h1{font-size:clamp(36px,11vw,48px);line-height:1.04}
+  .wrap{padding:0 16px}
+  section{scroll-margin-top:76px}
+  .btn{min-height:52px;border-radius:16px;justify-content:center;font-size:13px}
+  .grid,.pgrid,.col-grid{gap:14px}
+  .card,.pcard,.col-card{border-radius:22px!important;overflow:hidden;box-shadow:0 14px 34px rgba(41,26,20,.10)}
+  img{border-radius:18px}
+  input,textarea,select{font-size:16px!important;border-radius:14px!important;min-height:50px}
+  #coffee-finder,#partners{padding:44px 0!important}
+  #quizBox{border-radius:24px!important;padding:20px!important}
+  footer{padding-bottom:28px}
+  a[aria-label="Chat with EDEN Coffee on WhatsApp"]{bottom:calc(86px + env(safe-area-inset-bottom))!important;right:14px!important;width:52px!important;height:52px!important}
+  .eden-bottom-nav{display:grid!important}
+}
+.eden-bottom-nav{display:none;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:90;grid-template-columns:repeat(5,1fr);background:rgba(28,19,14,.96);backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(246,240,229,.18);border-radius:24px;padding:8px 6px;box-shadow:0 18px 44px rgba(20,12,8,.34)}
+.eden-bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:rgba(246,240,229,.78);text-decoration:none;font-size:10.5px;letter-spacing:.04em;padding:6px 2px;border-radius:16px;font-family:var(--sans)}
+.eden-bottom-nav a:active,.eden-bottom-nav a:focus-visible{background:rgba(246,240,229,.14);color:#fff}
+.eden-bottom-nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<nav class="eden-bottom-nav" aria-label="EDEN Coffee">
+  <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+  <a href="#shop"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.5 12h-11z"/><path d="M8.5 8a3.5 3.5 0 0 1 7 0"/></svg>Shop</a>
+  <a href="#coffee-finder"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>Finder</a>
+  <a href="#partners"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg>Partners</a>
+  <a href="https://wa.me/919059907128?text=Hello%20EDEN%20Coffee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5L21 3l-1.2 4A8.96 8.96 0 0 1 21 12z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 3 1v2c-5.5.5-11-5-10.5-10.5h2l1 3z"/></svg>WhatsApp</a>
+</nav>
 </body>
 </html>
