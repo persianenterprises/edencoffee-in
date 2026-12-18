@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
     <link rel="icon" href="data:," />
     <title>EDEN Coffee — Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1122,8 +1124,8 @@
       function authErrorText(err){
         if (!err) return "Sign-in failed. Try again.";
         switch (err.code){
-          case "auth/invalid-email": return "That username doesn't map to an admin account.";
-          case "auth/user-not-found": return "No admin account with that username. Ask the super admin to create one.";
+          case "auth/invalid-email": return "Username or password doesn't match.";
+          case "auth/user-not-found": return "Username or password doesn't match.";
           case "auth/wrong-password": return "Username or password doesn't match. Usernames are not case-sensitive; passwords are, exactly as typed.";
           case "auth/invalid-credential": return "Username or password doesn't match. Usernames are not case-sensitive; passwords are, exactly as typed.";
           case "auth/too-many-requests": return "Too many attempts — wait a little and try again.";
@@ -1155,7 +1157,18 @@
         auth.signOut();
       });
       var routing = false;
+      /* Idle auto sign-out: 30 minutes without activity ends the session. */
+      var idleTimer = null;
+      function armIdleTimer(){
+        if (idleTimer) clearTimeout(idleTimer);
+        if (!auth.currentUser) return;
+        idleTimer = setTimeout(function(){ auth.signOut(); }, 30 * 60 * 1000);
+      }
+      ["click","keydown","touchstart"].forEach(function(ev){
+        document.addEventListener(ev, armIdleTimer, { passive: true });
+      });
       auth.onAuthStateChanged(function(user){
+        armIdleTimer();
         if (routing) return;
         if (!user){ currentAdmin = null; showLogin(); return; }
         routing = true;
