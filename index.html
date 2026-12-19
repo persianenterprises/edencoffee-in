@@ -807,6 +807,7 @@ footer p{color:rgba(246,240,229,.7);font-size:14.5px}
         <p>Six coffees — two Daily filter coffees, three Reserve, and one Signature. Tap any pack and it opens into its full page, exactly the way the shop will work when orders open at launch.</p>
         <p class="launch-tag" style="margin-top:16px">Launching soon — orders open at brand launch</p>
       </div>
+      <div style="max-width:520px;margin:0 auto 18px"><input id="shopSearch" type="search" placeholder="Search coffee — Arabica, Robusta, Peaberry…" aria-label="Search EDEN coffees" style="width:100%;padding:14px 18px;border:1px solid rgba(41,26,20,.25);border-radius:999px;font-size:16px;background:#fff;color:#291A14;outline:none"></div>
       <div class="filter-row" id="shopFilters" role="group" aria-label="Filter the shop by collection">
         <button type="button" data-filter="all" class="on">All Coffees</button>
         <button type="button" data-filter="EDEN Daily">EDEN Daily</button>
@@ -3479,5 +3480,15 @@ async function sendEdenEmail(transporter, to, tpl) {
   <a href="#partners"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg>Partners</a>
   <a href="https://wa.me/919059907128?text=Hello%20EDEN%20Coffee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5L21 3l-1.2 4A8.96 8.96 0 0 1 21 12z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 3 1v2c-5.5.5-11-5-10.5-10.5h2l1 3z"/></svg>WhatsApp</a>
 </nav>
+<script>
+(function(){var inp=document.getElementById('shopSearch');if(!inp)return;var t;
+inp.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){
+var q=inp.value.trim().toLowerCase();var cards=document.querySelectorAll('#pgrid > *');var shown=0;
+cards.forEach(function(c){var hit=!q||c.textContent.toLowerCase().indexOf(q)>-1;c.style.display=hit?'':'none';if(hit)shown++;});
+var empty=document.getElementById('shopSearchEmpty');
+if(!shown&&cards.length){if(!empty){empty=document.createElement('p');empty.id='shopSearchEmpty';empty.textContent='No coffee matches that search yet.';empty.style.cssText='text-align:center;padding:28px;color:var(--roast)';document.getElementById('pgrid').after(empty);}empty.style.display='';}
+else if(empty){empty.style.display='none';}
+},300);});})();
+</script>
 </body>
 </html>
