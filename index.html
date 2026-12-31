@@ -1085,20 +1085,25 @@ select{color-scheme:dark}select option{background:#1a1a1a;color:#fff}
 
 <section id="brewing" class="brew-sec">
 <style>
-.brew-sec{background:#17100b;color:#f6f0e5;padding:110px 24px}
+.brew-sec{background:#000;color:var(--ink);padding:110px 24px}
 .brew-in{max-width:980px;margin:0 auto}
-.brew-sec h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(48px,9vw,96px);line-height:.98;letter-spacing:-.02em}
-.brew-lead{margin-top:28px;font-size:clamp(19px,2.6vw,27px);line-height:1.45;color:#d8cdbd;max-width:760px}
-.brew-pills{display:flex;flex-wrap:wrap;gap:14px;margin:54px 0 34px}
-.brew-pill{border:1px solid rgba(197,164,109,.55);border-radius:999px;padding:18px 34px;font-size:clamp(17px,2.4vw,24px);font-weight:600;color:#f6f0e5;background:transparent;transition:all .3s}
-.brew-pill.active{background:#f6f0e5;color:#173d2b;border-color:#f6f0e5}
-.brew-card{border:1px solid rgba(197,164,109,.4);border-radius:34px;padding:clamp(30px,6vw,64px);background:rgba(255,255,255,.025)}
-.brew-card h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(40px,7vw,72px);letter-spacing:-.02em}
-.brew-desc{margin-top:24px;font-size:clamp(19px,2.8vw,28px);line-height:1.55;color:#d8cdbd;max-width:780px}
-.brew-rows{margin-top:44px}
-.brew-row{display:flex;justify-content:space-between;gap:30px;padding:24px 0;border-bottom:1px solid rgba(246,240,229,.16);font-size:clamp(17px,2.4vw,23px)}
-.brew-row span:first-child{color:#b9ab96}
+.brew-sec h2{font-size:clamp(42px,6.4vw,80px)}
+.brew-lead{margin-top:16px;font-size:clamp(17px,2.2vw,21px);line-height:1.55;color:var(--grey);max-width:640px}
+.brew-pills{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:44px 0 24px}
+.brew-pill{height:44px;min-height:44px;padding:11px 22px;border-radius:980px;border:1px solid #3a3a3e;color:#d6d6da;font-size:15px;font-weight:500;line-height:1;white-space:nowrap;text-align:center;background:transparent;transition:all .3s}
+.brew-pill:hover{border-color:#6e6e73}
+.brew-pill:focus-visible{outline:2px solid #2997ff;outline-offset:2px}
+.brew-pill.active{background:#f5f5f7;color:#000;border-color:#f5f5f7}
+.brew-card{background:linear-gradient(165deg,#1a1a1d,#0e0e10);border:1px solid rgba(255,255,255,.1);border-radius:30px;padding:40px 36px}
+.brew-card h3{font-size:28px}
+.brew-desc{margin-top:12px;font-size:16px;line-height:1.6;color:var(--grey);max-width:780px}
+.brew-rows{margin-top:32px}
+.brew-row{display:flex;justify-content:space-between;gap:30px;padding:18px 0;border-bottom:1px solid #1e1e21;font-size:16px}
+.brew-row span:first-child{color:var(--grey2)}
 .brew-row span:last-child{font-weight:600;text-align:right}
+@media(max-width:900px){.brew-pills{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.brew-pills{grid-template-columns:repeat(2,1fr)}.brew-card{padding:32px 24px}.brew-pill{padding:11px 8px}}
+@media(max-width:359px){.brew-pills{grid-template-columns:1fr}}
 </style>
 <div class="brew-in">
 <h2>Brew it<br/>beautifully.</h2>
