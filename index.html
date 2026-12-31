@@ -1083,7 +1083,68 @@ select{color-scheme:dark}select option{background:#1a1a1a;color:#fff}
   </div>
 </section>
 
-<section id="brewing" style="padding:90px 24px;background:#F6F0E5;color:#173D2B;text-align:center"><p style="letter-spacing:.3em;font-size:12px;color:#C5A46D">BREWING</p><h2 style="font-family:Georgia,serif;font-size:42px;margin:16px 0">Brew it your way.</h2><p style="max-width:640px;margin:0 auto;line-height:1.7;color:#444">South Indian filter, pour over, French press, cold brew or hot brew — choose your grind, and EDEN meets your ritual.</p></section><section id="our-story" style="padding:90px 24px;background:#173D2B;color:#F6F0E5;text-align:center"><p style="letter-spacing:.3em;font-size:12px;color:#C5A46D">OUR STORY</p><h2 style="font-family:Georgia,serif;font-size:42px;margin:16px 0">Where Conversations Begin.</h2><p style="max-width:640px;margin:0 auto;line-height:1.7;color:#ddd">EDEN Coffee is a premium coffee store from Nellore, Andhra Pradesh — Daily, Reserve and Signature coffees, packed for the conversations that matter. Outlet and online orders opening soon.</p></section><footer>
+<section id="brewing" class="brew-sec">
+<style>
+.brew-sec{background:#17100b;color:#f6f0e5;padding:110px 24px}
+.brew-in{max-width:980px;margin:0 auto}
+.brew-sec h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(48px,9vw,96px);line-height:.98;letter-spacing:-.02em}
+.brew-lead{margin-top:28px;font-size:clamp(19px,2.6vw,27px);line-height:1.45;color:#d8cdbd;max-width:760px}
+.brew-pills{display:flex;flex-wrap:wrap;gap:14px;margin:54px 0 34px}
+.brew-pill{border:1px solid rgba(197,164,109,.55);border-radius:999px;padding:18px 34px;font-size:clamp(17px,2.4vw,24px);font-weight:600;color:#f6f0e5;background:transparent;transition:all .3s}
+.brew-pill.active{background:#f6f0e5;color:#173d2b;border-color:#f6f0e5}
+.brew-card{border:1px solid rgba(197,164,109,.4);border-radius:34px;padding:clamp(30px,6vw,64px);background:rgba(255,255,255,.025)}
+.brew-card h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(40px,7vw,72px);letter-spacing:-.02em}
+.brew-desc{margin-top:24px;font-size:clamp(19px,2.8vw,28px);line-height:1.55;color:#d8cdbd;max-width:780px}
+.brew-rows{margin-top:44px}
+.brew-row{display:flex;justify-content:space-between;gap:30px;padding:24px 0;border-bottom:1px solid rgba(246,240,229,.16);font-size:clamp(17px,2.4vw,23px)}
+.brew-row span:first-child{color:#b9ab96}
+.brew-row span:last-child{font-weight:600;text-align:right}
+</style>
+<div class="brew-in">
+<h2>Brew it<br/>beautifully.</h2>
+<p class="brew-lead">Every EDEN coffee can be ground for your method. Choose a ritual — we will match the grind.</p>
+<div class="brew-pills" role="tablist" aria-label="Brewing methods"></div>
+<div class="brew-card" role="tabpanel">
+<h3 class="brew-title"></h3>
+<p class="brew-desc"></p>
+<div class="brew-rows">
+<div class="brew-row"><span>Grind</span><span class="brew-grind"></span></div>
+<div class="brew-row"><span>Ratio</span><span class="brew-ratio"></span></div>
+<div class="brew-row"><span>Time</span><span class="brew-time"></span></div>
+<div class="brew-row"><span>Best with</span><span class="brew-best"></span></div>
+</div>
+</div>
+</div>
+<script>
+(function(){
+var data=[
+{name:"South Indian Filter",desc:"The classic decoction. Hot water drips slowly through the grounds, gathering strength — then meets hot milk and a confident froth between tumbler and davara.",grind:"Filter Pure",ratio:"About 1 : 4, coffee to water",time:"4–6 minutes",best:"Daily Classic, Daily Strong, Premium Blend"},
+{name:"Pour Over",desc:"Water poured in slow circles over the grounds, drawing out clarity and sweetness cup by cup. Clean, bright, and quietly precise.",grind:"Medium",ratio:"About 1 : 15, coffee to water",time:"2½–3½ minutes",best:"Reserve Arabica, Signature Peaberry"},
+{name:"French Press",desc:"Grounds steep fully in hot water, then a gentle press. A fuller body, deeper flavour, and no paper between you and the coffee.",grind:"Coarse",ratio:"About 1 : 12, coffee to water",time:"4 minutes",best:"Reserve Robusta, Premium Blend"},
+{name:"Cold Brew",desc:"Cold water and time do the work. Steeped slowly overnight for a smooth, naturally sweet coffee to pour over ice.",grind:"Extra coarse",ratio:"About 1 : 8, coffee to water",time:"12–18 hours",best:"Reserve Arabica, Daily Strong"},
+{name:"Hot Brew",desc:"The everyday ritual, done right. Hot water over fresh grounds for a warm, balanced cup — simple, honest, ready when you are.",grind:"Medium-fine",ratio:"About 1 : 15, coffee to water",time:"3–5 minutes",best:"Daily Classic, Premium Blend"}
+];
+var sec=document.getElementById("brewing"),pills=sec.querySelector(".brew-pills");
+function show(i){
+  var d=data[i];
+  sec.querySelector(".brew-title").textContent=d.name;
+  sec.querySelector(".brew-desc").textContent=d.desc;
+  sec.querySelector(".brew-grind").textContent=d.grind;
+  sec.querySelector(".brew-ratio").textContent=d.ratio;
+  sec.querySelector(".brew-time").textContent=d.time;
+  sec.querySelector(".brew-best").textContent=d.best;
+  pills.querySelectorAll(".brew-pill").forEach(function(b,j){b.classList.toggle("active",j===i);b.setAttribute("aria-selected",j===i?"true":"false");});
+}
+data.forEach(function(d,i){
+  var b=document.createElement("button");
+  b.className="brew-pill";b.type="button";b.textContent=d.name;b.setAttribute("role","tab");
+  b.addEventListener("click",function(){show(i);});
+  pills.appendChild(b);
+});
+show(0);
+})();
+</script>
+</section><section id="our-story" style="padding:90px 24px;background:#173D2B;color:#F6F0E5;text-align:center"><p style="letter-spacing:.3em;font-size:12px;color:#C5A46D">OUR STORY</p><h2 style="font-family:Georgia,serif;font-size:42px;margin:16px 0">Where Conversations Begin.</h2><p style="max-width:640px;margin:0 auto;line-height:1.7;color:#ddd">EDEN Coffee is a premium coffee store from Nellore, Andhra Pradesh — Daily, Reserve and Signature coffees, packed for the conversations that matter. Outlet and online orders opening soon.</p></section><footer>
   <div class="foot-grid">
     <div class="foot-brand">
       <p class="flogo">EDEN</p>
