@@ -8,9 +8,6 @@
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" href="data:," />
     <title>EDEN Coffee — Admin</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <script>
       (function(){ try {
         var t = window.localStorage.getItem("edenAdminTheme") || "system";
@@ -293,6 +290,219 @@
       @media (prefers-reduced-motion: reduce){ .toast{ transition:none; } }
 
       .dash-foot{ border-top:1px solid var(--line); padding:1.1rem 1.4rem; text-align:center; color:var(--ink-faint); font-size:.88rem; }
+
+
+      /* ============================================================
+         EDEN Admin — Apple-style restyle (matches edencoffee.in)
+         Dark, clean, SF-like typography, gold accents.
+         UI/CSS only: no markup, IDs, or script logic changed.
+         ============================================================ */
+      :root{
+        color-scheme:light;
+        --cream:#f5f5f7; --sand:#e8e8ed; --soft:#ffffff;
+        --forest:#a9853f; --forest-2:#c9a35c;
+        --espresso:#1d1d1f; --roast:#6e6e73; --botanical:#6e6e73;
+        --gold:#c9a35c; --gold-deep:#a9853f; --gold-l:#e8cf9a;
+        --ink-soft:rgba(29,29,31,.72); --ink-faint:rgba(29,29,31,.52);
+        --line:rgba(0,0,0,.08); --line-strong:rgba(0,0,0,.18);
+        --field:#f5f5f7;
+        --danger:#b42318; --ok:#248a3d;
+        --shadow:0 12px 40px rgba(0,0,0,.10);
+        --bar:rgba(251,251,253,.72);
+        --serif:Georgia,"Times New Roman",serif;
+        --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+        --ease:cubic-bezier(.22,1,.36,1);
+      }
+      :root[data-theme="dark"]{
+        color-scheme:dark;
+        --cream:#000000; --sand:#1c1c1e; --soft:#161617;
+        --forest:#c9a35c; --forest-2:#e8cf9a;
+        --espresso:#f5f5f7; --roast:#a1a1a6; --botanical:#a1a1a6;
+        --gold:#c9a35c; --gold-deep:#e8cf9a; --gold-l:#e8cf9a;
+        --ink-soft:rgba(245,245,247,.74); --ink-faint:rgba(245,245,247,.52);
+        --line:rgba(255,255,255,.10); --line-strong:rgba(255,255,255,.22);
+        --field:#1c1c1e;
+        --danger:#ff6961; --ok:#30d158;
+        --shadow:0 24px 70px rgba(0,0,0,.65);
+        --bar:rgba(10,10,10,.72);
+      }
+      body{
+        font-family:var(--sans); letter-spacing:-.01em;
+        -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+        overflow-x:hidden; overflow-x:clip;
+      }
+      ::selection{ background:var(--gold); color:#000; }
+      h1,h2,h3{ font-family:var(--sans); font-weight:700; letter-spacing:-.03em; line-height:1.08; }
+      a{ color:var(--gold-deep); text-decoration:none; }
+      a:hover{ text-decoration:underline; text-underline-offset:3px; }
+      :root[data-theme="dark"] a{ color:var(--gold-l); }
+      :focus-visible{ outline:2px solid var(--gold); outline-offset:3px; border-radius:6px; }
+
+      /* Wordmark — spaced capitals like the live site nav */
+      .wordmark{ font-family:var(--sans); font-weight:700; letter-spacing:.42em; }
+      .wordmark small{ color:var(--gold-deep); font-weight:600; }
+
+      /* Login / password cards */
+      #loginView,#forcePwView{
+        min-height:100vh; display:flex; align-items:center; justify-content:center;
+        padding:2rem 1rem 3rem;
+      }
+      #forcePwView[hidden]{ display:none; }
+      .login-card{
+        max-width:25rem; border-radius:24px; padding:2.6rem 2.2rem 2.2rem;
+        border:1px solid var(--line); box-shadow:var(--shadow);
+      }
+      .login-card .wordmark{ font-size:1.7rem; padding-left:.42em; }
+      .login-path{ letter-spacing:.18em; }
+      .login-rule{ background:linear-gradient(90deg,transparent,var(--gold),transparent); width:4.5rem; }
+      .login-card h1{ font-size:1.9rem; }
+      .login-form label{ letter-spacing:.02em; text-transform:none; font-size:.88rem; font-weight:600; color:var(--ink-soft); }
+      .login-form input{
+        border-radius:12px; border:1px solid var(--line-strong);
+        padding:.75rem .95rem; transition:border-color .25s var(--ease), box-shadow .25s var(--ease);
+      }
+      .login-form input:focus{ outline:none; border-color:var(--gold); box-shadow:0 0 0 4px rgba(201,163,92,.22); }
+      .login-note{ line-height:1.55; }
+
+      /* Buttons — Apple pills, gold primary */
+      .btn{
+        font-family:var(--sans); font-weight:600; letter-spacing:-.01em; text-transform:none;
+        font-size:.98rem; border-radius:980px; border:1px solid transparent;
+        background:var(--gold); color:#1d1d1f; padding:.72rem 1.5rem;
+        transition:background .25s var(--ease), transform .15s var(--ease), opacity .25s;
+      }
+      .btn:hover{ background:var(--gold-l); }
+      .btn:active{ transform:scale(.98); }
+      :root[data-theme="dark"] .btn{ color:#1d1d1f; }
+      :root[data-theme="dark"] .btn:hover{ background:var(--gold-l); }
+      .btn.secondary{ background:transparent; color:var(--espresso); border-color:var(--line-strong); }
+      .btn.secondary:hover{ background:var(--sand); }
+      :root[data-theme="dark"] .btn.secondary{ color:var(--espresso); border-color:var(--line-strong); }
+      :root[data-theme="dark"] .btn.secondary:hover{ background:var(--sand); }
+      .btn.small{ font-size:.88rem; padding:.5rem 1.05rem; }
+      .btn.danger{ background:transparent; border-color:var(--danger); color:var(--danger); }
+      .btn.danger:hover{ background:rgba(255,105,97,.12); }
+      .btn:disabled{ opacity:.45; cursor:default; transform:none; }
+      .linklike{ color:var(--gold-deep); text-decoration:none; }
+      .linklike:hover{ text-decoration:underline; }
+
+      /* Top bar — translucent blur like the live nav */
+      .adminbar{
+        padding:.7rem 1.4rem; background:var(--bar);
+        backdrop-filter:saturate(180%) blur(20px);
+        -webkit-backdrop-filter:saturate(180%) blur(20px);
+        border-bottom:1px solid var(--line); z-index:50;
+      }
+      .adminbar .wordmark{ font-size:.95rem; }
+      .adminbar .wordmark small{ color:var(--gold-deep); }
+      .admin-tag{
+        letter-spacing:.14em; border-radius:980px; padding:.32rem .8rem;
+        color:var(--gold-deep); border-color:rgba(201,163,92,.55); font-weight:600;
+      }
+
+      /* Tabs — segmented pill control, scrollable on mobile */
+      .tabs{
+        flex-wrap:nowrap; overflow-x:auto; gap:.35rem; padding:1rem 1.4rem .2rem;
+        scrollbar-width:none; -webkit-overflow-scrolling:touch;
+      }
+      .tabs::-webkit-scrollbar{ display:none; }
+      .tab{
+        font-family:var(--sans); font-weight:600; letter-spacing:-.01em; text-transform:none;
+        font-size:.92rem; border-radius:980px; border:1px solid transparent;
+        color:var(--ink-soft); padding:.55rem 1.1rem; white-space:nowrap; flex:none;
+        transition:background .25s var(--ease), color .25s var(--ease);
+      }
+      .tab:hover{ color:var(--espresso); background:var(--sand); }
+      .tab[aria-selected="true"]{ background:var(--espresso); border-color:transparent; color:var(--cream); }
+      :root[data-theme="dark"] .tab[aria-selected="true"]{ background:#f5f5f7; color:#000; }
+      .seg{ gap:.35rem; }
+      .seg-btn{
+        font-family:var(--sans); font-weight:600; letter-spacing:-.01em; text-transform:none;
+        border-radius:980px; border:1px solid var(--line-strong); color:var(--ink-soft);
+        transition:background .25s var(--ease), color .25s var(--ease);
+      }
+      .seg-btn[aria-pressed="true"]{ background:var(--gold); border-color:transparent; color:#1d1d1f; }
+      :root[data-theme="dark"] .seg-btn[aria-pressed="true"]{ color:#1d1d1f; }
+
+      main{ max-width:72rem; padding:1.8rem 1.4rem 4.5rem; }
+      .panel-head h2{ font-size:clamp(2rem,4.5vw,2.9rem); }
+      .panel-head p{ color:var(--ink-soft); font-size:1.05rem; margin-top:.5rem; }
+
+      /* Cards & stats */
+      .card,.prod-card,.tool-form,.stat{
+        border-radius:20px; border:1px solid var(--line);
+        box-shadow:0 1px 2px rgba(0,0,0,.04);
+      }
+      :root[data-theme="dark"] .card,:root[data-theme="dark"] .prod-card,
+      :root[data-theme="dark"] .tool-form,:root[data-theme="dark"] .stat{ box-shadow:none; }
+      .card{ padding:1.6rem 1.6rem 1.4rem; }
+      .card h3,.prod-card h3,.tool-form h3{ font-size:1.28rem; }
+      .stat{ padding:1.4rem 1.5rem; }
+      .stat .k{ letter-spacing:.1em; font-weight:600; color:var(--ink-faint); }
+      .stat .v{ font-family:var(--sans); font-weight:700; letter-spacing:-.03em; color:var(--espresso); font-size:2.3rem; }
+      .note{ border-left:3px solid var(--gold); border-radius:0 10px 10px 0; }
+      .link-list a{ color:var(--espresso); border-radius:10px; padding:.72rem .5rem; }
+      .link-list a:hover{ color:var(--espresso); background:var(--sand); text-decoration:none; }
+      :root[data-theme="dark"] .link-list a:hover{ color:var(--espresso); }
+      .dot{ background:var(--ok); }
+      .dot.pending{ background:var(--gold); }
+
+      /* Tables */
+      .table-scroll{ border-radius:18px; }
+      .data-table,.session-table{ border-radius:18px; overflow:hidden; }
+      .data-table th,.session-table th{ letter-spacing:.08em; font-weight:600; color:var(--ink-faint); }
+      .data-table tr.clickable:hover td{ background:var(--sand); }
+      .badge{ border-radius:980px; letter-spacing:.06em; font-weight:600; padding:.24rem .7rem; }
+      .badge.admin{ background:var(--gold); border-color:transparent; color:#1d1d1f; }
+      :root[data-theme="dark"] .badge.admin{ color:#1d1d1f; }
+      .err-msg{ border-radius:14px; }
+      .kv .k{ letter-spacing:.08em; font-weight:600; }
+      .detail-head h3{ font-size:1.7rem; }
+
+      /* Forms */
+      .field label{ letter-spacing:.02em; text-transform:none; font-size:.88rem; font-weight:600; color:var(--ink-soft); }
+      .field input,.field select,.field textarea,.items-table input{
+        font-family:var(--sans); border-radius:12px; border:1px solid var(--line-strong);
+        padding:.65rem .85rem; color:var(--espresso); background:var(--field);
+        transition:border-color .25s var(--ease), box-shadow .25s var(--ease);
+      }
+      .field input:focus,.field select:focus,.field textarea:focus,.items-table input:focus{
+        outline:none; border-color:var(--gold); box-shadow:0 0 0 4px rgba(201,163,92,.22);
+      }
+      /* Dropdown options must stay readable in both themes */
+      select{ color-scheme:light; }
+      :root[data-theme="dark"] select{ color-scheme:dark; }
+      select option{ background:#ffffff; color:#1d1d1f; }
+      :root[data-theme="dark"] select option{ background:#1c1c1e; color:#f5f5f7; }
+      .toggle-row input[type="checkbox"]{ accent-color:var(--gold); width:1.2rem; height:1.2rem; }
+      .items-table th{ letter-spacing:.08em; }
+      .row-remove{ border-radius:50%; border-color:var(--line-strong); }
+      .row-remove:hover{ background:rgba(255,105,97,.12); }
+
+      /* Paper preview stays paper; frame it softly */
+      .paper-scroll{ border-radius:20px; border:1px solid var(--line); background:var(--sand); padding:1.2rem; }
+      .paper{ border-radius:6px; box-shadow:0 18px 50px rgba(0,0,0,.22); }
+      .paper .lh-word,.paper h4{ font-family:var(--serif); }
+
+      /* Toast — floating pill */
+      .toast{
+        background:rgba(29,29,31,.92); color:#f5f5f7; border-radius:980px;
+        padding:.8rem 1.5rem; font-weight:600; box-shadow:0 16px 44px rgba(0,0,0,.35);
+        backdrop-filter:saturate(180%) blur(16px); -webkit-backdrop-filter:saturate(180%) blur(16px);
+      }
+      :root[data-theme="dark"] .toast{ background:rgba(245,245,247,.94); color:#1d1d1f; }
+      .dash-foot{ color:var(--ink-faint); }
+
+      @media (max-width:40rem){
+        main{ padding:1.3rem 1rem 3.5rem; }
+        .tabs{ padding:0.9rem 1rem .2rem; }
+        .adminbar{ padding:.65rem 1rem; }
+        .login-card{ padding:2.2rem 1.5rem 1.9rem; border-radius:22px; }
+        .card{ padding:1.3rem 1.2rem 1.15rem; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        .btn,.tab,.seg-btn,.field input,.field select,.field textarea{ transition:none; }
+      }
 
       @media print{
         body{ background:#fff; }
