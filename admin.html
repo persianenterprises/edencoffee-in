@@ -1054,6 +1054,9 @@
       }
       firebase.initializeApp(firebaseConfig);
       var auth = firebase.auth();
+      /* Security: admin session lives only for this browser tab/session —
+         closing the tab signs the admin out (no persistent login). */
+      var sessionPersistenceReady = auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(function(){});
       var db = firebase.firestore();
       /* Secondary Firebase app, used ONLY to create new admin accounts:
          creating a user on the main app would sign the super admin out,
@@ -1063,6 +1066,7 @@
       try {
         secondaryApp = firebase.initializeApp(firebaseConfig, "edenAdminSecondary");
         secondaryAuth = secondaryApp.auth();
+        secondaryAuth.setPersistence(firebase.auth.Auth.Persistence.NONE).catch(function(){});
       } catch (e) { /* account creation will report that it is unavailable */ }
       /* Cloud Functions handle, used only for resetting another admin's
          password (the client SDK cannot do that). If the function is not
@@ -1354,7 +1358,7 @@
         $("loginBtn").disabled = true;
         resolveAdminEmail(username).then(function(email){
           if (!email) throw { code: "auth/user-not-found" };
-          return auth.signInWithEmailAndPassword(email, pw);
+          return sessionPersistenceReady.then(function(){ return auth.signInWithEmailAndPassword(email, pw); });
           /* onAuthStateChanged decides from here */
         }).catch(function(e){
           err.textContent = authErrorText(e);
@@ -1719,7 +1723,7 @@
         $("odTitle").textContent = "Order " + shortId(oid);
         var items = orderItems(o);
         var rows = items.map(function(i){
-          return "<tr><td>" + esc(i.name) + (i.size ? " (" + esc(i.size) + ")" : "") + '</td><td class="num">' + i.qty +
+          return "<tr><td>" + esc(i.name) + (i.size ? " (" + esc(i.size) + ")" : "") + '</td><td class="num">' + esc(i.qty) +
             '</td><td class="num">' + esc(money(i.price)) + '</td><td class="num">' + esc(money(i.qty * i.price)) + "</td></tr>";
         }).join("") || '<tr><td colspan="4" style="color:rgba(41,26,20,.5);">No items recorded</td></tr>';
         var addr = addrLines(o.address || (o.customer && o.customer.address));
@@ -1877,7 +1881,7 @@
           var bestArr = Object.keys(best).map(function(k){ return { name: k, qty: best[k] }; });
           bestArr.sort(function(a, b){ return b.qty - a.qty; });
           var bestRows = bestArr.slice(0, 10).map(function(b){
-            return "<tr><td>" + esc(b.name) + '</td><td class="num">' + b.qty + "</td></tr>";
+            return "<tr><td>" + esc(b.name) + '</td><td class="num">' + esc(b.qty) + "</td></tr>";
           }).join("") || '<tr><td colspan="2" style="color:rgba(41,26,20,.5);">No sales yet</td></tr>';
           body.innerHTML =
             '<div class="stats">' +
@@ -2382,8 +2386,8 @@
       }
       function invoiceHTML(d){
         var rows = d.items.filter(function(i){ return i.desc || i.amount; }).map(function(i, idx){
-          return "<tr><td>" + (idx+1) + "</td><td>" + esc(i.desc || "—") + '</td><td class="num">' + i.qty +
-            '</td><td class="num">' + money(i.rate) + '</td><td class="num">' + money(i.amount) + "</td></tr>";
+          return "<tr><td>" + (idx+1) + "</td><td>" + esc(i.desc || "—") + '</td><td class="num">' + esc(i.qty) +
+            '</td><td class="num">' + esc(money(i.rate)) + '</td><td class="num">' + esc(money(i.amount)) + "</td></tr>";
         }).join("");
         if (!rows) rows = '<tr><td colspan="5" style="color:rgba(41,26,20,.5);">No items yet</td></tr>';
         var custLines = [];
